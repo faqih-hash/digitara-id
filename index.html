@@ -302,6 +302,10 @@ footer p{font-size:13px;color:#e9c5d4;margin-top:8px}
 .cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:15px;color:var(--muted)}
 .cart-total strong{font-size:22px;color:var(--maroon)}
 .cart-count{display:block;font-size:12px}
+.route-note{display:none;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:rgba(242,197,215,.38);border:1px solid rgba(101,28,55,.14);color:var(--text);font-size:12.5px;line-height:1.5}
+.route-note.show{display:block}
+.sum-admin{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.75;margin:12px 0 2px}
+.sum-admin:first-child{margin-top:0}
 .checkout-btn{width:100%;min-height:52px;border:0;border-radius:30px;background:#168b51;color:#fff;padding:12px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 7px 18px rgba(22,139,81,.3)}
 .checkout-btn:hover{background:#087642}
 .checkout-btn:disabled{background:#9bb5a8;cursor:not-allowed;box-shadow:none}
@@ -1415,12 +1419,12 @@ html:root .package-heading+.price-row{margin-top:2px}
       <a href="#produk">Produk</a>
       <a href="#faq">FAQ</a>
       <a href="#kontak">Kontak</a>
-      <a class="nav-menu-wa" href="https://wa.me/6285695256474" target="_blank" rel="noopener">Chat Admin</a>
+      <a class="nav-menu-wa" href="https://wa.me/" data-wa-admin="default" target="_blank" rel="noopener">Chat Admin</a>
     </div>
 
     <div class="nav-actions">
       <a class="nav-wa"
-       href="https://wa.me/6285695256474"
+       href="https://wa.me/" data-wa-admin="default"
        target="_blank">
       Hubungi Admin
     </a>
@@ -1465,7 +1469,7 @@ html:root .package-heading+.price-row{margin-top:2px}
 
   <div class="hero-actions">
     <a class="primary" href="#produk">Jelajahi Produk</a>
-    <a class="ghost" href="https://wa.me/6285695256474" target="_blank">Chat Admin</a>
+    <a class="ghost" href="https://wa.me/" data-wa-admin="default" target="_blank">Chat Admin</a>
   </div>
 
   <div class="trust"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Cepat</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Aman</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>Terpercaya</span></div>
@@ -1991,7 +1995,7 @@ html:root .package-heading+.price-row{margin-top:2px}
     </p>
 
     <a class="contact-button"
-       href="https://wa.me/6285695256474"
+       href="https://wa.me/" data-wa-admin="default"
        target="_blank">
 
       <svg class="wa-icon" viewBox="0 0 32 32">
@@ -2048,6 +2052,61 @@ html:root .package-heading+.price-row{margin-top:2px}
 
 
 
+<!-- KONFIGURASI ADMIN (SATU-SATUNYA TEMPAT NOMOR WHATSAPP) -->
+<script>
+/*
+  Ubah admin / nomor / produk HANYA di sini.
+  - whatsapp : format internasional tanpa +, contoh 6281234567890
+  - produk   : nama produk persis seperti di tombol order('NamaProduk', ...)
+  - aktif    : false = admin dilewati, produknya dialihkan ke admin cadangan
+  - Admin pertama yang aktif & bernomor valid menjadi admin cadangan (default).
+*/
+window.DigiPlusAdmins = (function () {
+  var ADMINS = [
+    { id: "anggita", nama: "Anggita", whatsapp: "6285695256474", produk: ["Netflix", "Viu", "YouTube"], aktif: true },
+    { id: "elfhan",  nama: "Elfhan",  whatsapp: "6285710105389", produk: ["Spotify", "CapCut", "Canva"], aktif: true }
+  ];
+
+  function norm(v) {
+    var d = String(v || "").replace(/[^\d]/g, "");
+    if (d.indexOf("0") === 0) d = "62" + d.slice(1);
+    else if (d.indexOf("8") === 0) d = "62" + d;
+    return d;
+  }
+  function valid(a) { return !!a && a.aktif !== false && /^628\d{8,11}$/.test(norm(a.whatsapp)); }
+  function usable() { return ADMINS.filter(valid); }
+  function defaultAdmin() { return usable()[0] || null; }
+  function forProduct(name) {
+    var k = String(name || "").trim().toLowerCase();
+    for (var i = 0; i < ADMINS.length; i++) {
+      var a = ADMINS[i];
+      if (a.produk.some(function (p) { return p.toLowerCase() === k; })) {
+        if (valid(a)) return { admin: a, fallback: false };
+        var d = defaultAdmin();
+        if (d && window.console) console.warn("[DigiPlus] Admin " + a.nama + " belum aktif/nomor belum valid, produk " + name + " dialihkan ke " + d.nama);
+        return { admin: d, fallback: true };
+      }
+    }
+    return { admin: defaultAdmin(), fallback: true }; // produk baru yang belum didaftarkan
+  }
+  function link(a, text) {
+    return "https://wa.me/" + norm(a.whatsapp) + (text ? "?text=" + encodeURIComponent(text) : "");
+  }
+  return {
+    admins: ADMINS, norm: norm, isValid: valid, defaultAdmin: defaultAdmin,
+    forProduct: forProduct, link: link,
+    defaultNumber: function () { var d = defaultAdmin(); return d ? norm(d.whatsapp) : ""; },
+    order: function () { return ADMINS.map(function (a) { return a.id; }); }
+  };
+})();
+document.addEventListener("DOMContentLoaded", function () {
+  // semua tautan "Chat Admin" umum mengikuti admin default dari konfigurasi
+  var d = window.DigiPlusAdmins.defaultAdmin();
+  if (!d) return;
+  document.querySelectorAll("a[data-wa-admin='default']").forEach(function (a) { a.href = window.DigiPlusAdmins.link(d); });
+});
+</script>
+
 <!-- FLOATING WHATSAPP -->
 <button type="button" id="digiplus-wa-float" class="floating-wa" aria-label="Chat WhatsApp Anggita" style="border:none; cursor:pointer;">
   <svg viewBox="0 0 32 32">
@@ -2058,7 +2117,7 @@ html:root .package-heading+.price-row{margin-top:2px}
 <script>
   document.getElementById("digiplus-wa-float").addEventListener("click", function () {
     const host = String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,119,104,97,116,115,97,112,112,46,99,111,109,47,115,101,110,100,63,112,104,111,110,101,61);
-    const nomor = "6285695256474";
+    const nomor = window.DigiPlusAdmins.defaultNumber();
     const pesan =
       "Halo Kak Anggita, saya lihat katalog di website DigiPlus dan mau tanya dulu soal layanan dan ketentuannya ya. Terima kasih! 😊";
 
@@ -2069,7 +2128,7 @@ html:root .package-heading+.price-row{margin-top:2px}
 <script>
   (function () {
     const host = String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,119,104,97,116,115,97,112,112,46,99,111,109,47,115,101,110,100,63,112,104,111,110,101,61);
-    const nomor = "6285695256474";
+    const nomor = window.DigiPlusAdmins.defaultNumber();
     const pesan =
       "Halo Kak Anggita, saya lihat katalog di website DigiPlus dan mau tanya dulu soal layanan dan ketentuannya ya. Terima kasih! 😊";
 
@@ -2125,6 +2184,8 @@ html:root .package-heading+.price-row{margin-top:2px}
       <textarea id="buyerNote" placeholder="Catatan (opsional)"></textarea>
     </div>
 
+    <div class="route-note" id="routeNote" role="status"></div>
+
     <div class="cart-total">
       <span>Total <small class="cart-count" id="cartCount">0 item</small></span>
       <strong id="cartTotal">Rp0</strong>
@@ -2152,7 +2213,6 @@ html:root .package-heading+.price-row{margin-top:2px}
 
 <script>
 
-const nomorAdmin = "6285695256474";
 const CART_KEY = "digiplus_cart_v1";
 let cart = [];
 let lastAdded = null;
@@ -2249,6 +2309,7 @@ function renderCart(bump) {
     badge.classList.add("bump");
   }
 
+  updateRouteNote();
   const totalEl = document.getElementById("cartTotal");
   totalEl.textContent = formatRupiah(cartTotal());
   if (bump || tickKey) { totalEl.classList.remove("tick"); void totalEl.offsetWidth; totalEl.classList.add("tick"); }
@@ -2355,26 +2416,72 @@ async function checkout() {
     document.getElementById(namaOk ? "payMethod" : "buyerName").focus();
     return;
   }
+  const groups = groupCart();
+  if (!groups.length || groups.some(g => !g.admin)) {
+    showToast("Admin belum tersedia", "error", "Nomor WhatsApp admin belum dikonfigurasi");
+    return;
+  }
   const box = el("div");
   const sum = el("div", "sum");
-  cart.forEach(i => {
-    const r = el("div", "sum-row");
-    const l = el("div", "", i.produk);
-    l.appendChild(el("small", "", i.paket + " · " + i.durasi + " · " + i.qty + " x " + formatRupiah(i.harga)));
-    r.append(l, el("b", "", formatRupiah(i.harga * i.qty)));
-    sum.appendChild(r);
+  groups.forEach(g => {
+    if (groups.length > 1) sum.appendChild(el("div", "sum-admin", "Dikirim ke " + g.admin.nama));
+    g.items.forEach(i => {
+      const r = el("div", "sum-row");
+      const l = el("div", "", i.produk);
+      l.appendChild(el("small", "", i.paket + " · " + i.durasi + " · " + i.qty + " x " + formatRupiah(i.harga)));
+      r.append(l, el("b", "", formatRupiah(i.harga * i.qty)));
+      sum.appendChild(r);
+    });
   });
   const tr = el("div", "sum-row sum-total");
   tr.append(el("span", "", "Total (" + cart.reduce((t, i) => t + i.qty, 0) + " item)"), el("span", "", formatRupiah(cartTotal())));
   sum.appendChild(tr);
   box.appendChild(sum);
   box.appendChild(el("p", "sum-meta", "Nama: " + nama + " · Bayar: " + bayar));
-  const ok = await confirmDialog({ title: "Konfirmasi pesanan", text: "Periksa pesananmu sebelum dikirim ke WhatsApp admin.", body: box, ok: "Kirim ke WhatsApp" });
+  if (groups.length > 1) box.appendChild(el("p", "sum-meta", "Pesananmu dibagi ke " + groups.length + " admin (" + groups.map(g => g.admin.nama).join(" & ") + "). Kamu akan diarahkan ke WhatsApp satu per satu."));
+  const ok = await confirmDialog({ title: "Konfirmasi pesanan", text: groups.length > 1 ? "Periksa pesananmu sebelum dikirim ke WhatsApp admin masing-masing." : "Periksa pesananmu sebelum dikirim ke WhatsApp admin.", body: box, ok: "Kirim ke WhatsApp" });
   if (!ok) return;
   try { localStorage.setItem("digiplus_buyer_v1", JSON.stringify({ n: nama })); } catch (e) {}
-  sendOrder(nama, bayar, catatan);
+  startDispatch(nama, bayar, catatan);
 }
-function sendOrder(nama, bayar, catatan) {
+/* ---------- MULTI-ADMIN ROUTING ---------- */
+
+const DISPATCH_KEY = "digiplus_dispatch_v1";   // pengiriman bertahap yang belum selesai
+const ORDERS_KEY = "digiplus_orders_v1";       // riwayat pesanan LOKAL di perangkat ini (bukan database)
+let dispatching = false;
+let resumeAsked = false;
+
+// Kelompokkan isi keranjang per admin (urutan mengikuti konfigurasi admin).
+function groupCart() {
+  const map = {};
+  cart.forEach(i => {
+    const r = window.DigiPlusAdmins.forProduct(i.produk);
+    const id = r.admin ? r.admin.id : "_none";
+    if (!map[id]) map[id] = { admin: r.admin, items: [], subtotal: 0, count: 0 };
+    map[id].items.push(i);
+    map[id].subtotal += i.harga * i.qty;
+    map[id].count += i.qty;
+  });
+  const order = window.DigiPlusAdmins.order();
+  return Object.keys(map)
+    .sort((x, y) => (order.indexOf(x) < 0 ? 99 : order.indexOf(x)) - (order.indexOf(y) < 0 ? 99 : order.indexOf(y)))
+    .map(k => map[k]);
+}
+
+function updateRouteNote() {
+  const n = document.getElementById("routeNote");
+  if (!n) return;
+  const g = cart.length ? groupCart().filter(x => x.admin) : [];
+  if (g.length > 1) {
+    n.textContent = "Produk di keranjang ditangani " + g.length + " admin (" + g.map(x => x.admin.nama).join(" & ") + "). Pesanan dikirim sebagai " + g.length + " pesan WhatsApp dengan satu No. Pesanan yang sama.";
+    n.classList.add("show");
+  } else {
+    n.textContent = "";
+    n.classList.remove("show");
+  }
+}
+
+function buildOrder(nama, bayar, catatan) {
   const now = new Date();
   const tanggal = now.toLocaleString("id-ID", {
     day: "numeric", month: "long", year: "numeric",
@@ -2385,41 +2492,144 @@ function sendOrder(nama, bayar, catatan) {
     String(now.getMonth() + 1).padStart(2, "0") +
     String(now.getDate()).padStart(2, "0") + "-" +
     String(Math.floor(1000 + Math.random() * 9000));
+  const parts = groupCart().map(g => ({
+    adminId: g.admin.id,
+    adminNama: g.admin.nama,
+    items: g.items.map(i => ({ produk: i.produk, paket: i.paket, durasi: i.durasi, harga: i.harga, qty: i.qty })),
+    subtotal: g.subtotal
+  }));
+  return { kode, tanggal, nama, bayar, catatan, total: cartTotal(), parts, dibuat: Date.now() };
+}
 
+function buildMessage(order, idx) {
+  const part = order.parts[idx];
+  const n = order.parts.length;
   let daftar = "";
-  cart.forEach((i, n) => {
-    daftar += (n + 1) + ". *" + i.produk + "* - " + i.paket + "\n" +
+  part.items.forEach((i, k) => {
+    daftar += (k + 1) + ". *" + i.produk + "* - " + i.paket + "\n" +
               "   Durasi: " + i.durasi + "\n" +
               "   " + i.qty + " x " + formatRupiah(i.harga) + " = " + formatRupiah(i.harga * i.qty) + "\n\n";
   });
-
-  const pesan =
-`Halo Kak Anggita, saya ingin melakukan pemesanan di DigiPlus.
+  return `Halo Kak ${part.adminNama}, saya ingin melakukan pemesanan di DigiPlus.
 
 *PESANAN BARU*
-No. Pesanan: ${kode}
-Tanggal: ${tanggal}
+No. Pesanan: ${order.kode}${n > 1 ? " (bagian " + (idx + 1) + " dari " + n + ")" : ""}
+Tanggal: ${order.tanggal}
 
 *DATA PEMBELI*
-Nama: ${nama}
-Metode Pembayaran: ${bayar}
+Nama: ${order.nama}
+Metode Pembayaran: ${order.bayar}
 
 *RINCIAN PESANAN*
-${daftar}*TOTAL PEMBAYARAN: ${formatRupiah(cartTotal())}*${catatan ? "\n\n*CATATAN*\n" + catatan : ""}
+${daftar}*${n > 1 ? "TOTAL PESANAN INI" : "TOTAL PEMBAYARAN"}: ${formatRupiah(part.subtotal)}*${order.catatan ? "\n\n*CATATAN*\n" + order.catatan : ""}${n > 1 ? "\n\n_Pesanan ini satu transaksi dengan admin lain (produk berbeda), jadi hanya produk di atas yang perlu kakak proses._" : ""}
 
 Mohon konfirmasi ketersediaan produk dan informasi pembayarannya. Terima kasih.
 
 _DigiPlus - Layanan Langganan Digital_`;
+}
 
-  const link = "https://wa.me/" + nomorAdmin + "?text=" + encodeURIComponent(pesan);
+function partLink(order, idx) {
+  const a = window.DigiPlusAdmins.admins.find(x => x.id === order.parts[idx].adminId);
+  if (!a || !window.DigiPlusAdmins.isValid(a)) return null;
+  return window.DigiPlusAdmins.link(a, buildMessage(order, idx));
+}
+
+function saveDispatch(order, next) {
+  try { localStorage.setItem(DISPATCH_KEY, JSON.stringify({ order, next })); } catch (e) {}
+}
+function clearDispatch() { try { localStorage.removeItem(DISPATCH_KEY); } catch (e) {} }
+function readDispatch() {
   try {
-    const w = window.open(link, "_blank");
-    if (!w) window.location.href = link;
-    try { localStorage.setItem("digiplus_pending_v1", String(Date.now())); } catch (e) {}
-    showToast("Membuka WhatsApp...", "info", "Kirim pesannya ke admin untuk menyelesaikan pesanan");
+    const d = JSON.parse(localStorage.getItem(DISPATCH_KEY) || "null");
+    if (!d || !d.order || !Array.isArray(d.order.parts) || !(d.next >= 0)) return null;
+    if (Date.now() - (d.order.dibuat || 0) > 6 * 3600 * 1000) { clearDispatch(); return null; }
+    return d;
+  } catch (e) { return null; }
+}
+
+// Riwayat lokal saja (localStorage perangkat pembeli) - BUKAN pencatatan permanen.
+function logOrderLocal(order) {
+  try {
+    const list = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+    list.unshift({ kode: order.kode, tanggal: order.tanggal, total: order.total, admin: order.parts.map(p => p.adminId) });
+    localStorage.setItem(ORDERS_KEY, JSON.stringify(list.slice(0, 30)));
+  } catch (e) {}
+  // titik sambung untuk dashboard/database di masa depan
+  try { window.dispatchEvent(new CustomEvent("digiplus:order", { detail: order })); } catch (e) {}
+}
+
+function openWa(link) {
+  const w = window.open(link, "_blank");
+  if (!w) window.location.href = link;
+}
+
+function startDispatch(nama, bayar, catatan) {
+  if (dispatching) return;
+  const order = buildOrder(nama, bayar, catatan);
+  if (!order.parts.length) { showToast("Admin belum tersedia", "error", "Nomor WhatsApp admin belum dikonfigurasi"); return; }
+  clearDispatch();
+  logOrderLocal(order);
+  runDispatch(order, 0, false);
+}
+
+// Membuka WhatsApp tiap admin satu per satu. Pesan berikutnya selalu lewat tombol
+// (gestur pengguna) supaya tidak diblokir pop-up blocker, dan keranjang tidak dikosongkan
+// sebelum semua bagian dibuka.
+async function runDispatch(order, startIdx, resumed) {
+  dispatching = true;
+  const n = order.parts.length;
+  try {
+    for (let i = startIdx; i < n; i++) {
+      const part = order.parts[i];
+      if (i > startIdx || resumed) {
+        const prev = i > 0 ? order.parts[i - 1].adminNama : null;
+        const ok = await confirmDialog({
+          title: "Lanjut kirim ke " + part.adminNama,
+          text: (prev && !resumed
+            ? "Pesan untuk " + prev + " sudah dibuka. Kirim dulu di WhatsApp, lalu kembali ke sini."
+            : "Pesanan " + order.kode + " belum selesai dikirim.") +
+            " Bagian " + (i + 1) + " dari " + n + " untuk " + part.adminNama + " siap dibuka.",
+          ok: "Buka WhatsApp " + part.adminNama,
+          cancel: "Nanti"
+        });
+        if (!ok) {
+          saveDispatch(order, i);
+          showToast("Pengiriman belum selesai", "info", "Keranjang tetap tersimpan, lanjutkan kapan saja");
+          return;
+        }
+      }
+      const link = partLink(order, i);
+      if (!link) {
+        showToast("Nomor admin tidak valid", "error", "Hubungi admin DigiPlus");
+        saveDispatch(order, i);
+        return;
+      }
+      if (i === n - 1) {
+        clearDispatch();
+        try { localStorage.setItem("digiplus_pending_v1", String(Date.now())); } catch (e) {}
+      } else {
+        saveDispatch(order, i + 1);
+      }
+      openWa(link);
+      showToast("Membuka WhatsApp " + part.adminNama + "...", "info",
+        i === n - 1 ? "Kirim pesannya ke admin untuk menyelesaikan pesanan" : "Kirim pesannya, lalu kembali untuk lanjut ke admin berikutnya");
+    }
   } catch (e) {
     showToast("Terjadi kesalahan saat memproses pesanan", "error", "Coba lagi atau hubungi admin");
+  } finally {
+    dispatching = false;
   }
+}
+
+// Jika pembeli meninggalkan halaman di tengah pengiriman bertahap, tawarkan untuk melanjutkan.
+function resumeDispatch() {
+  if (dispatching || resumeAsked) return;
+  const d = readDispatch();
+  if (!d) return;
+  if (!cart.length) { clearDispatch(); return; }
+  if (d.next >= d.order.parts.length) { clearDispatch(); return; }
+  resumeAsked = true;
+  runDispatch(d.order, d.next, true);
 }
 
 /* ---------- TOAST ---------- */
@@ -2539,6 +2749,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) syncServerTime();
   });
+
+  setTimeout(resumeDispatch, 1300);
+  window.addEventListener("pageshow", e => { if (e.persisted) { resumeAsked = false; setTimeout(resumeDispatch, 700); } });
 
   document.getElementById("cartBtn").addEventListener("click", openCart);
   document.getElementById("cartClose").addEventListener("click", closeCart);

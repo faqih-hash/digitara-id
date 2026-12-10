@@ -1,6 +1,6 @@
 /* DigiPlus service worker: selalu ambil versi terbaru dari jaringan dulu,
    cache hanya dipakai kalau pengunjung sedang offline. */
-const CACHE = "digiplus-v3";
+const CACHE = "digiplus-v4";
 
 self.addEventListener("install", () => self.skipWaiting());
 
