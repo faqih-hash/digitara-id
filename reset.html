@@ -1,1 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#651c37">
+<title>DigiPlus | Segarkan Tampilan</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fffafd;color:#482536;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .box{width:min(440px,100%);background:#fff;border:1px solid #f1dce5;border-radius:22px;padding:26px 22px;box-shadow:0 10px 30px rgba(101,28,55,.08)}
+  h1{font-size:22px;color:#651c37;margin-bottom:4px}
+  h1 span{color:#d982a6}
+  .sub{font-size:13px;color:#8a6a79;margin-bottom:16px}
+  ul{list-style:none;font-size:13.5px;line-height:1.7;margin-bottom:16px}
+  li{padding:6px 0;border-bottom:1px dashed #f1dce5;display:flex;justify-content:space-between;gap:12px}
+  li b{color:#651c37;text-align:right;word-break:break-all}
+  .ok{color:#168b51}.bad{color:#d94a4a}
+  a.btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:30px;background:#651c37;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+  .msg{font-size:13px;color:#8a6a79;margin:12px 0;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Digi<span>Plus</span></h1>
+  <p class="sub">Menyegarkan tampilan website...</p>
+  <ul id="log"></ul>
+  <p class="msg" id="msg">Mohon tunggu sebentar.</p>
+  <a class="btn" id="go" href="/">Buka DigiPlus</a>
+</div>
+<script>
+(function () {
+  var log = document.getElementById("log");
+  function row(label, value, cls) {
+    var li = document.createElement("li");
+    var a = document.createElement("span"); a.textContent = label;
+    var b = document.createElement("b"); b.textContent = value; if (cls) b.className = cls;
+    li.appendChild(a); li.appendChild(b); log.appendChild(li);
+  }
+  async function run() {
+    row("Browser", /Instagram/i.test(navigator.userAgent) ? "Instagram" : (/Chrome/i.test(navigator.userAgent) ? "Chrome" : "Lainnya"));
 
+    // 1) hapus service worker lama
+    var removed = 0;
+    if ("serviceWorker" in navigator) {
+      try {
+        var regs = await navigator.serviceWorker.getRegistrations();
+        for (var i = 0; i < regs.length; i++) { if (await regs[i].unregister()) removed++; }
+        row("Service worker lama", removed ? removed + " dihapus" : "tidak ada", removed ? "ok" : "");
+      } catch (e) { row("Service worker", "gagal dibaca", "bad"); }
+    } else {
+      row("Service worker", "tidak didukung browser ini");
+    }
+
+    // 2) hapus cache lama
+    if (window.caches) {
+      try {
+        var keys = await caches.keys();
+        await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+        row("Cache lama", keys.length ? keys.length + " dihapus" : "kosong", keys.length ? "ok" : "");
+      } catch (e) { row("Cache", "gagal dibersihkan", "bad"); }
+    }
+
+    // 3) periksa versi website terbaru di server
+    var target = "/?v=" + Date.now();
+    try {
+      var res = await fetch("/?cek=" + Date.now(), { cache: "no-store" });
+      var html = await res.text();
+      var m = html.match(/name="app-version" content="([^"]+)"/);
+      row("Versi di server", m ? m[1] : "tidak terbaca", m ? "ok" : "bad");
+    } catch (e) { row("Cek server", "gagal", "bad"); }
+
+    document.getElementById("msg").textContent = "Selesai. Membuka DigiPlus...";
+    document.getElementById("go").setAttribute("href", target);
+    setTimeout(function () { location.replace(target); }, 3500);
+  }
+  run();
+})();
+</script>
+</body>
+</html>
