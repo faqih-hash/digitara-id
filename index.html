@@ -302,8 +302,6 @@ footer p{font-size:13px;color:#e9c5d4;margin-top:8px}
 .cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:15px;color:var(--muted)}
 .cart-total strong{font-size:22px;color:var(--maroon)}
 .cart-count{display:block;font-size:12px}
-.route-note{display:none}
-.route-note.show{display:flex}
 .sum-admin{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.75;margin:12px 0 2px}
 .sum-admin:first-child{margin-top:0}
 .checkout-btn{width:100%;min-height:52px;border:0;border-radius:30px;background:#168b51;color:#fff;padding:12px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 7px 18px rgba(22,139,81,.3)}
@@ -1449,20 +1447,25 @@ html[data-theme="dark"] .co-wa.again{color:#7ee0ad;border-color:#7ee0ad}
 @media(max-width:380px){.co-head{padding:16px 14px 12px}.co-body{padding:14px 14px calc(20px + env(safe-area-inset-bottom,0px))}.co-card{padding:12px}.co-wa{font-size:13px;letter-spacing:.02em}}
 </style>
 <style id="rn-style">
-/* ---------- NOTIFIKASI PEMBAGIAN ADMIN DI KERANJANG ---------- */
-html:root .route-note{display:none;align-items:flex-start;gap:11px;margin:2px 0 14px;padding:12px 14px;border-radius:16px;border:1px solid rgba(217,130,166,.45);background:linear-gradient(135deg,rgba(242,197,215,.46),rgba(255,240,245,.30));-webkit-backdrop-filter:blur(10px) saturate(var(--g-sat,150%));backdrop-filter:blur(10px) saturate(var(--g-sat,150%));box-shadow:0 6px 18px rgba(101,28,55,.08),inset 0 1px 0 rgba(255,255,255,.7);color:var(--text);line-height:1.5;min-width:0}
-html:root .route-note[hidden]{display:none}
-html:root .route-note.show{display:flex;animation:rnIn .45s var(--g-ease,ease) both}
-.route-note .rn-ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7);color:var(--btn,#651c37);border:1px solid rgba(217,130,166,.4);margin-top:1px}
-.route-note .rn-tx{min-width:0}
-.route-note b{display:block;font-size:13.5px;color:var(--maroon);margin-bottom:3px}
-.route-note p{margin:0;font-size:12.5px;color:var(--text);overflow-wrap:anywhere}
-.route-note p.rn-tip{margin-top:6px;font-weight:600;color:var(--maroon)}
-html[data-theme="dark"] .route-note{background:linear-gradient(135deg,rgba(124,64,100,.42),rgba(52,30,44,.50));border-color:rgba(255,190,215,.28);box-shadow:0 6px 18px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,220,236,.14)}
-html[data-theme="dark"] .route-note .rn-ic{background:rgba(255,255,255,.1);border-color:rgba(255,190,215,.3);color:#f6b4cc}
-@keyframes rnIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){html:root .route-note.show{animation:none}}
-@media(max-width:380px){html:root .route-note{padding:10px 11px;gap:9px}.route-note p{font-size:12px}}
+/* ---------- MODAL INFORMASI PESANAN MULTI-ADMIN (di tengah layar) ---------- */
+html:root #rnModal{z-index:1250}
+html:root #rnModal.open .modal-bg{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+html:root #rnModal .sheet.rn-sheet{width:min(400px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:26px 22px 22px;text-align:center;border:1px solid rgba(217,130,166,.5);background:linear-gradient(160deg,rgba(255,250,253,.90),rgba(250,226,236,.80));box-shadow:0 24px 60px rgba(62,16,36,.28),inset 0 1px 0 rgba(255,255,255,.85)}
+html[data-theme="dark"]:root #rnModal .sheet.rn-sheet{background:linear-gradient(160deg,rgba(48,28,40,.94),rgba(34,19,27,.92));border-color:rgba(255,190,215,.30);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,236,.14)}
+.rn-sheet .rn-ic{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(242,197,215,.55);border:1px solid rgba(217,130,166,.5);color:var(--btn,#651c37)}
+html[data-theme="dark"] .rn-sheet .rn-ic{background:rgba(255,255,255,.1);color:#f6b4cc;border-color:rgba(255,190,215,.3)}
+.rn-sheet h3{margin:0;font-family:'Playfair Display',serif;font-size:22px;color:var(--maroon)}
+.rn-sheet .rn-desc{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--text)}
+.rn-list{display:flex;flex-direction:column;gap:8px;margin:16px 0 0;text-align:left}
+.rn-admin{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;border:1px solid var(--g-line);background:var(--g-card,rgba(255,255,255,.6))}
+.rn-admin>div:last-child{min-width:0}
+.rn-av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--btn,#651c37);color:#fff;font-weight:700;font-size:14px}
+.rn-admin b{display:block;font-size:12.5px;letter-spacing:.05em;color:var(--maroon)}
+.rn-admin span{display:block;margin-top:1px;font-size:13px;color:var(--text);overflow-wrap:anywhere}
+.rn-sheet .rn-note{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.rn-ok{width:100%;min-height:50px;margin-top:18px;border:0;border-radius:30px;background:var(--btn,#651c37);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 20px rgba(101,28,55,.28);transition:transform .15s,filter .2s}
+.rn-ok:hover{filter:brightness(1.08)}.rn-ok:active{transform:scale(.985)}
+@media(max-width:380px){html:root #rnModal .sheet.rn-sheet{padding:22px 16px 18px}.rn-sheet h3{font-size:20px}.rn-sheet .rn-desc{font-size:13.5px}}
 </style>
 </head>
 
@@ -2256,8 +2259,6 @@ document.addEventListener("DOMContentLoaded", function () {
       <textarea id="buyerNote" placeholder="Catatan (opsional)"></textarea>
     </div>
 
-    <div class="route-note" id="routeNote" role="status" hidden></div>
-
     <div class="cart-total">
       <span>Total <small class="cart-count" id="cartCount">0 item</small></span>
       <strong id="cartTotal">Rp0</strong>
@@ -2276,6 +2277,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="qvModal" aria-hidden="true"><div class="modal-bg" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="qvTitle"><button class="modal-x" type="button" data-close aria-label="Tutup">&times;</button><div id="qvBody"></div></div></div>
+<div class="modal center" id="rnModal" aria-hidden="true"><div class="modal-bg"></div><div class="sheet rn-sheet" role="alertdialog" aria-modal="true" aria-labelledby="rnTitle" aria-describedby="rnDesc"><div class="rn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg></div><h3 id="rnTitle">Informasi Pesanan</h3><p class="rn-desc" id="rnDesc"></p><div class="rn-list" id="rnList"></div><p class="rn-note">Pesanan akan dikirim secara terpisah melalui WhatsApp masing-masing admin menggunakan nomor pesanan yang sama.</p><button type="button" class="rn-ok" id="rnOk">Saya Mengerti</button></div></div>
 <div class="modal" id="coModal" aria-hidden="true"><div class="modal-bg" data-co-close></div><div class="sheet co-sheet" role="dialog" aria-modal="true" aria-labelledby="coTitle"><div class="co-head"><div><h3 id="coTitle">Checkout</h3><p id="coOrderId"></p></div><button class="co-x" type="button" data-co-close aria-label="Tutup checkout">&times;</button></div><div class="co-body" id="coBody"></div></div></div>
 <div class="modal center" id="dlgModal" aria-hidden="true"><div class="modal-bg"></div><div class="sheet dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle"><h3 id="dlgTitle"></h3><p id="dlgText"></p><div id="dlgBody"></div><div class="dlg-actions"><button class="btn-ghost" id="dlgCancel" type="button">Batal</button><button class="btn-solid" id="dlgOk" type="button">Ya</button></div></div></div>
 
@@ -2382,7 +2384,7 @@ function renderCart(bump) {
     badge.classList.add("bump");
   }
 
-  updateRouteNote();
+  maybeShowAdminNotice();
   const totalEl = document.getElementById("cartTotal");
   totalEl.textContent = formatRupiah(cartTotal());
   if (bump || tickKey) { totalEl.classList.remove("tick"); void totalEl.offsetWidth; totalEl.classList.add("tick"); }
@@ -2449,6 +2451,7 @@ function openCart() {
   document.getElementById("cartOverlay").classList.add("open");
   document.getElementById("cartDrawer").setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  setTimeout(maybeShowAdminNotice, 380);
 }
 
 function closeCart() {
@@ -2519,35 +2522,58 @@ function groupCart() {
     .map(k => map[k]);
 }
 
-function updateRouteNote() {
-  const n = document.getElementById("routeNote");
-  if (!n) return;
+/* ---------- MODAL INFORMASI PESANAN (lebih dari satu admin) ---------- */
+const RN_KEY = "digiplus_rn_ack_v1";
+let rnAck = null;          // komposisi admin yang sudah dikonfirmasi pelanggan ("elfhan|anggita")
+try { rnAck = sessionStorage.getItem(RN_KEY) || null; } catch (e) {}
+
+function adminComposition() {
   const g = cart.length ? groupCart().filter(x => x.admin) : [];
-  if (g.length < 2) {                     // satu admin / keranjang kosong: tidak ada kotak sama sekali
-    n.classList.remove("show");
-    n.textContent = "";
-    n.hidden = true;
+  return { g, key: g.length > 1 ? g.map(x => x.admin.id).join("|") : "" };
+}
+
+// Dipanggil setiap keranjang dirender / dibuka. Muncul hanya jika keranjang berisi >1 admin
+// DAN komposisi admin itu belum pernah dikonfirmasi. Ubah jumlah barang tidak mengubah komposisi.
+function maybeShowAdminNotice() {
+  const { g, key } = adminComposition();
+  if (!key) {                                   // tinggal satu admin / kosong: reset agar bisa muncul lagi nanti
+    rnAck = null;
+    try { sessionStorage.removeItem(RN_KEY); } catch (e) {}
     return;
   }
-  const names = g.map(x => x.admin.nama);
+  if (rnAck === key) return;
+  if (!document.getElementById("cartDrawer").classList.contains("open")) return;   // tampil di atas halaman keranjang
+  const m = document.getElementById("rnModal");
+  if (!m || m.classList.contains("open")) return;
   const jml = ["", "", "dua", "tiga", "empat", "lima"][g.length] || String(g.length);
-  const daftar = names.length > 1 ? names.slice(0, -1).join(", ") + " dan " + names[names.length - 1] : names[0];
-  const key = names.join("|");
-  if (!n.hidden && n.dataset.key === key) return;   // sudah tampil dengan isi yang sama: jangan render ulang
-  n.dataset.key = key;
-  n.textContent = "";
-  const ic = el("span", "rn-ic");
-  ic.setAttribute("aria-hidden", "true");
-  ic.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg>';
-  const tx = el("div", "rn-tx");
-  tx.appendChild(el("b", "", "Informasi Pesanan"));
-  tx.appendChild(el("p", "", "Produk dalam keranjang Anda ditangani oleh " + jml + " admin berbeda, yaitu " + daftar + ". Pesanan akan dikirim secara terpisah melalui WhatsApp masing-masing admin menggunakan nomor pesanan yang sama."));
-  tx.appendChild(el("p", "rn-tip", "Pastikan Anda menghubungi " + (g.length === 2 ? "kedua" : "semua") + " admin untuk menyelesaikan seluruh pesanan."));
-  n.append(ic, tx);
-  n.hidden = false;
-  n.classList.remove("show");
-  void n.offsetWidth;                      // ulangi animasi fade-in hanya saat baru muncul
-  n.classList.add("show");
+  document.getElementById("rnDesc").textContent = "Pesanan Anda melibatkan " + jml + " admin berbeda. Setiap produk akan dilayani oleh admin yang bertanggung jawab.";
+  const list = document.getElementById("rnList");
+  list.textContent = "";
+  g.forEach(x => {
+    const row = el("div", "rn-admin");
+    row.appendChild(el("div", "rn-av", x.admin.nama.charAt(0).toUpperCase()));
+    const t = el("div");
+    t.appendChild(el("b", "", "ADMIN " + x.admin.nama.toUpperCase()));
+    t.appendChild(el("span", "", x.admin.produk.join(", ") + "."));
+    row.appendChild(t);
+    list.appendChild(row);
+  });
+  m.dataset.key = key;
+  m._prev = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+  m.classList.add("open");
+  m.setAttribute("aria-hidden", "false");
+  setTimeout(() => { const b = document.getElementById("rnOk"); if (b) b.focus({ preventScroll: true }); }, 60);
+}
+
+function closeAdminNotice() {
+  const m = document.getElementById("rnModal");
+  if (!m || !m.classList.contains("open")) return;
+  rnAck = m.dataset.key || null;
+  try { if (rnAck) sessionStorage.setItem(RN_KEY, rnAck); } catch (e) {}
+  m.classList.remove("open");
+  m.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = m._prev || "";
 }
 
 function buildOrder(nama, bayar, catatan) {
@@ -2947,6 +2973,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!document.hidden) syncServerTime();
   });
 
+  document.getElementById("rnOk").addEventListener("click", closeAdminNotice);
+  document.querySelector("#rnModal .modal-bg").addEventListener("click", closeAdminNotice);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.getElementById("rnModal").classList.contains("open")) {
+      e.stopImmediatePropagation();
+      closeAdminNotice();
+    }
+  }, true);
   document.querySelectorAll("[data-co-close]").forEach(x => x.addEventListener("click", closeCo));
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && !document.getElementById("dlgModal").classList.contains("open")) closeCo();
