@@ -1188,10 +1188,98 @@ html[data-theme="dark"]:root footer{background:linear-gradient(180deg,#14080e,#0
   html[data-theme="dark"]{--g-nav:rgba(18,10,15,.98);--g-panel:#22131b;--g-card:#2d1a26;--g-card-soft:#2d1a26;--g-feat-item:#35202e}
   html:root *{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* ==========================================================
+   13) FLOATING GLASS BOX - HERO (iOS glassmorphism)
+   Hanya menata ulang tampilan .hero; isi & fungsi tidak berubah.
+========================================================== */
+:root{
+  --gb-bg:rgba(255,255,255,.52);
+  --gb-sheen:linear-gradient(155deg,rgba(255,255,255,.70) 0%,rgba(255,240,245,.18) 38%,rgba(242,197,215,.16) 100%);
+  --gb-edge:rgba(255,255,255,.80);
+  --gb-edge-soft:rgba(101,28,55,.10);
+  --gb-shadow:0 28px 64px -18px rgba(101,28,55,.28),0 8px 22px rgba(101,28,55,.08);
+  --gb-hi:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(101,28,55,.06);
+  --gb-blur:16px; --gb-sat:155%;
+  --gb-desc:#7a4f63;
+  --aura-a:rgba(217,130,166,.34); --aura-b:rgba(242,197,215,.80); --aura-c:rgba(101,28,55,.14);
+}
+html[data-theme="dark"]{
+  --gb-bg:rgba(62,16,36,.46);
+  --gb-sheen:linear-gradient(155deg,rgba(255,214,230,.16) 0%,rgba(255,214,230,.03) 40%,rgba(101,28,55,.22) 100%);
+  --gb-edge:rgba(246,180,204,.30);
+  --gb-edge-soft:rgba(0,0,0,.30);
+  --gb-shadow:0 30px 70px -16px rgba(0,0,0,.70),0 8px 24px rgba(0,0,0,.40);
+  --gb-hi:inset 0 1px 0 rgba(255,225,238,.26),inset 0 -1px 0 rgba(0,0,0,.28);
+  --gb-desc:#f0d6e2;
+  --aura-a:rgba(176,65,106,.42); --aura-b:rgba(242,197,215,.13); --aura-c:rgba(101,28,55,.60);
+}
+
+/* cahaya latar lembut di belakang kotak: gradien statis, tanpa blur/animasi, jadi ringan */
+.hero-aura{position:absolute;top:0;left:0;right:0;height:760px;z-index:-1;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(360px 360px at 16% 34%,var(--aura-a),transparent 70%),
+    radial-gradient(340px 340px at 86% 20%,var(--aura-b),transparent 70%),
+    radial-gradient(420px 420px at 64% 82%,var(--aura-c),transparent 70%);
+  -webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+
+html:root .hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  width:min(720px,92%);margin:32px auto 40px;padding:36px 44px 34px;
+  border-radius:34px;
+  background-color:var(--gb-bg);
+  border:1px solid var(--gb-edge);
+  box-shadow:var(--gb-shadow),var(--gb-hi);
+  -webkit-backdrop-filter:blur(var(--gb-blur)) saturate(var(--gb-sat));
+  backdrop-filter:blur(var(--gb-blur)) saturate(var(--gb-sat));
+  animation:glassRise .8s var(--g-ease,cubic-bezier(.22,.8,.24,1)) both;
+  transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+/* kilau kaca di permukaan atas */
+html:root .hero::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:var(--gb-sheen)}
+/* garis tepi dalam yang sangat tipis, memberi kesan ketebalan kaca */
+html:root .hero::after{content:"";position:absolute;inset:5px;z-index:-1;border-radius:calc(34px - 5px);pointer-events:none;border:1px solid var(--gb-edge-soft);opacity:.55}
+
+@keyframes glassRise{from{opacity:0;transform:translate3d(0,24px,0) scale(.985)}to{opacity:1;transform:none}}
+
+html:root .hero .hero-desc{color:var(--gb-desc)}
+html:root .hero .trust{color:var(--gb-desc)}
+html:root .hero .logo-container{margin-bottom:2px}
+html:root .hero .hero-actions{margin-top:22px}
+html:root .hero .hero-actions a{min-width:168px}
+
+@media(max-width:650px){
+  html:root .hero{width:94%;margin:16px auto 24px;padding:22px 16px 22px;border-radius:28px;
+    --gb-blur:12px}
+  html:root .hero::after{border-radius:23px}
+  html:root .hero .logo-container{width:190px;height:132px}
+  html:root .hero .logo-container img{width:312px}
+  html:root .hero .hero-actions{width:100%}
+  html:root .hero .hero-actions a{min-width:0;max-width:none}
+  html:root .hero .trust{gap:6px 16px;font-size:12px}
+}
+@media(max-width:360px){
+  html:root .hero{padding:20px 12px}
+  html:root .hero h1{font-size:30px}
+}
+
+/* cadangan: browser tanpa backdrop-filter -> kaca dibuat lebih pekat agar teks tetap jelas */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  :root{--gb-bg:rgba(255,250,252,.93)}
+  html[data-theme="dark"]{--gb-bg:rgba(48,16,32,.94)}
+}
+@media(prefers-reduced-transparency:reduce){
+  :root{--gb-bg:rgba(255,250,252,.97)}
+  html[data-theme="dark"]{--gb-bg:rgba(48,16,32,.97)}
+  html:root .hero{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){html:root .hero{animation:none}}
 </style>
 </head>
 
 <body>
+
+<div class="hero-aura" aria-hidden="true"></div>
 
 <!-- NAVBAR -->
 
@@ -1257,7 +1345,7 @@ html[data-theme="dark"]:root footer{background:linear-gradient(180deg,#14080e,#0
   <div class="open-status" id="openStatus"><i></i><span>Memeriksa jam operasional...</span></div>
 
   <div class="hero-actions">
-    <a class="primary" href="#produk">Lihat Produk</a>
+    <a class="primary" href="#produk">Jelajahi Produk</a>
     <a class="ghost" href="https://wa.me/6285695256474" target="_blank">Chat Admin</a>
   </div>
 
