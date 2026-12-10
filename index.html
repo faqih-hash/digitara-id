@@ -328,6 +328,16 @@ footer p{font-size:13px;color:#e9c5d4;margin-top:8px}
 .dlg h3{font-size:22px;color:var(--maroon);font-family:'Playfair Display',serif}
 .dlg p{margin-top:4px;font-size:15px;color:var(--muted)}
 .dlg-actions{display:flex;gap:12px;margin-top:18px}
+.cf-box{margin-top:14px;padding:14px;border-radius:18px;border:1px solid var(--g-line,rgba(101,28,55,.18));background:var(--g-card,rgba(255,255,255,.7));text-align:left}
+.cf-to{font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.cf-line{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px dashed var(--g-line,rgba(101,28,55,.18));font-size:14px;color:var(--text)}
+.cf-line:first-of-type{padding-top:0}
+.cf-line>div{min-width:0;overflow-wrap:anywhere}
+.cf-line small{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+.cf-line b{flex:none;white-space:nowrap;color:var(--maroon)}
+.cf-total{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;font-size:15px;font-weight:700;color:var(--maroon)}
+.cf-total strong{font-size:20px}
+.cf-meta{margin-top:12px;font-size:13px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;text-align:left}
 .btn-ghost,.btn-solid{flex:1;min-height:50px;padding:0 16px;border-radius:30px;font-size:15px;font-weight:600}
 .btn-ghost{border:1px solid var(--border);background:#fff;color:var(--maroon)}
 .btn-solid{border:0;background:var(--maroon);color:#fff}
@@ -2426,7 +2436,7 @@ function openWa(link) {
   if (!w) window.location.href = link;
 }
 
-function checkout() {
+async function checkout() {
   if (!cart.length) { showToast("Keranjang masih kosong", "error", "Pilih paket dulu ya"); return; }
   if (!tokoBuka()) { showToast("Toko sedang tutup", "error", "Buka pukul 09.00 – 22.00 WIB"); return; }
   const nama = document.getElementById("buyerName").value.trim();
@@ -2447,10 +2457,36 @@ function checkout() {
   }
   if (checkoutLock) return;                       // tahan klik ganda
   checkoutLock = true;
-  setTimeout(() => { checkoutLock = false; }, 3000);
   try { localStorage.setItem("digiplus_buyer_v1", JSON.stringify({ n: nama })); } catch (e) {}
 
   const order = buildOrder(nama, bayar, catatan);
+
+  // Konfirmasi dulu: pembeli memeriksa rincian pesanan sebelum dikirim ke WhatsApp admin.
+  const box = el("div", "cf-box");
+  box.appendChild(el("div", "cf-to", "Dikirim ke " + window.DigiPlusAdmin.nama));
+  order.items.forEach(i => {
+    const row = el("div", "cf-line");
+    const l = el("div", "", i.produk);
+    l.appendChild(el("small", "", i.paket + " · " + i.durasi + " · " + i.qty + " x " + formatRupiah(i.harga)));
+    row.append(l, el("b", "", formatRupiah(i.harga * i.qty)));
+    box.appendChild(row);
+  });
+  const jml = order.items.reduce((n, i) => n + i.qty, 0);
+  const tot = el("div", "cf-total");
+  tot.append(el("span", "", "Total (" + jml + " item)"), el("strong", "", formatRupiah(order.total)));
+  box.appendChild(tot);
+  const wrap = el("div");
+  wrap.appendChild(box);
+  wrap.appendChild(el("p", "cf-meta", "Nama: " + order.nama + " · Bayar: " + order.bayar + (order.catatan ? " · Catatan: " + order.catatan : "")));
+  const ok = await confirmDialog({
+    title: "Konfirmasi pesanan",
+    text: "Periksa pesananmu sebelum dikirim ke WhatsApp admin.",
+    body: wrap,
+    ok: "Kirim ke WhatsApp",
+    cancel: "Batal"
+  });
+  if (!ok) { checkoutLock = false; return; }
+  setTimeout(() => { checkoutLock = false; }, 3000);
   const link = window.DigiPlusAdmin.link(buildMessage(order));
   // tandai "menunggu konfirmasi terkirim": saat pembeli kembali ke website, muncul pertanyaan pengosongan keranjang
   try { localStorage.setItem("digiplus_pending_v1", String(Date.now())); } catch (e) {}
