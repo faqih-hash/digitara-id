@@ -302,8 +302,6 @@ footer p{font-size:13px;color:#e9c5d4;margin-top:8px}
 .cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:15px;color:var(--muted)}
 .cart-total strong{font-size:22px;color:var(--maroon)}
 .cart-count{display:block;font-size:12px}
-.sum-admin{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.75;margin:12px 0 2px}
-.sum-admin:first-child{margin-top:0}
 .checkout-btn{width:100%;min-height:52px;border:0;border-radius:30px;background:#168b51;color:#fff;padding:12px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 7px 18px rgba(22,139,81,.3)}
 .checkout-btn:hover{background:#087642}
 .checkout-btn:disabled{background:#9bb5a8;cursor:not-allowed;box-shadow:none}
@@ -1396,77 +1394,6 @@ html:root .package-heading+.price-row{margin-top:2px}
   html:root .price-row:hover{background:var(--g-ctl-hover);border-color:var(--g-line-strong)}
 }
 </style>
-<style id="co-style">
-/* ---------- SMART MULTI-ADMIN CHECKOUT (glassmorphism, mengikuti token --g-*) ---------- */
-html:root #coModal .sheet.co-sheet{padding:0;display:flex;flex-direction:column;overflow:hidden;max-height:92dvh}
-@media(min-width:651px){html:root #coModal .sheet.co-sheet{width:min(580px,94%);max-height:88dvh}}
-.co-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 20px 14px;border-bottom:1px solid var(--g-line)}
-.co-head>div{min-width:0}
-.co-head h3{margin:0;font-family:'Playfair Display',serif;font-size:22px;color:var(--maroon)}
-.co-head p{margin:3px 0 0;font-size:12.5px;color:var(--muted);word-break:break-all}
-.co-x{flex:none;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--g-line);background:var(--g-ctl);color:var(--maroon);font-size:22px;line-height:1;cursor:pointer}
-.co-body{overflow-y:auto;overscroll-behavior:contain;padding:16px 20px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
-.co-sec-t{margin:2px 0 -4px;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.co-card{min-width:0;padding:14px;border-radius:18px;border:1px solid var(--g-line);background:var(--g-card);box-shadow:var(--g-shadow),var(--g-hi);-webkit-backdrop-filter:blur(10px) saturate(var(--g-sat));backdrop-filter:blur(10px) saturate(var(--g-sat));animation:coIn .38s var(--g-ease) both}
-.co-line{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px dashed var(--g-line);font-size:14px;color:var(--text)}
-.co-line:first-child{padding-top:0}.co-line:last-of-type{border-bottom:0;padding-bottom:0}
-.co-line>div{min-width:0;overflow-wrap:anywhere}
-.co-line small{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
-.co-line b{flex:none;white-space:nowrap;color:var(--maroon)}
-.co-meta{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--g-line);font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
-.co-ah{display:flex;align-items:center;gap:12px}
-.co-ah>div{min-width:0}
-.co-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--btn,#651c37);color:#fff;font-weight:700;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
-.co-ah h4{margin:0;font-size:15px;letter-spacing:.03em;color:var(--text)}
-.co-ah span{display:block;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
-.co-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
-.co-chip{padding:5px 11px;border-radius:999px;border:1px solid var(--g-line);background:var(--g-chip);font-size:12.5px;color:var(--text)}
-.co-sub{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:10px 0;font-size:14px;font-weight:600;color:var(--text)}
-.co-sub strong{color:var(--maroon);font-size:16px}
-.co-st{display:inline-flex;align-items:center;gap:7px;margin-bottom:10px;padding:5px 11px;border-radius:999px;border:1px solid var(--g-line);background:var(--g-chip);font-size:12px;font-weight:600;color:var(--muted);transition:background .3s,color .3s,border-color .3s}
-.co-st::before{content:"";width:8px;height:8px;border-radius:50%;background:#c7a3b4;transition:background .3s}
-.co-st.on{background:rgba(22,139,81,.14);border-color:rgba(22,139,81,.38);color:#0e7a45}
-.co-st.on::before{background:#168b51}
-html[data-theme="dark"] .co-st.on{color:#7ee0ad}
-.co-wa{width:100%;min-height:50px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:9px;border:1.5px solid #168b51;border-radius:30px;background:#168b51;color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;cursor:pointer;box-shadow:0 7px 18px rgba(22,139,81,.28);transition:transform .15s,background .2s,box-shadow .2s}
-.co-wa:hover{background:#087642}.co-wa:active{transform:scale(.985)}
-.co-wa.again{background:transparent;color:#168b51;box-shadow:none}
-html[data-theme="dark"] .co-wa.again{color:#7ee0ad;border-color:#7ee0ad}
-.co-wa:disabled{opacity:.6;cursor:not-allowed;transform:none}
-.co-wa svg{flex:none;width:20px;height:20px}.co-wa.again svg{fill:currentColor}
-.co-hint{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--muted)}
-.co-total{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:600;color:var(--text)}
-.co-total strong{font-size:21px;color:var(--maroon)}
-.co-tip{padding:12px 14px;border-radius:14px;border:1px solid var(--g-line);background:var(--g-chip);font-size:12.5px;line-height:1.6;color:var(--text)}
-.co-tip small{display:block;margin-top:6px;color:var(--muted);font-size:12px}
-.co-act{display:flex;flex-direction:column;gap:8px}
-.co-sec-btn{min-height:46px;padding:0 16px;border-radius:30px;border:1px solid var(--g-line-strong);background:var(--g-ctl);color:var(--maroon);font-size:14px;font-weight:600;cursor:pointer}
-.co-sec-btn:disabled{opacity:.5;cursor:not-allowed}
-@keyframes coIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.co-card{animation:none}.co-st,.co-st::before,.co-wa{transition:none}}
-@media(max-width:380px){.co-head{padding:16px 14px 12px}.co-body{padding:14px 14px calc(20px + env(safe-area-inset-bottom,0px))}.co-card{padding:12px}.co-wa{font-size:13px;letter-spacing:.02em}}
-</style>
-<style id="rn-style">
-/* ---------- MODAL INFORMASI PESANAN MULTI-ADMIN (di tengah layar) ---------- */
-html:root #rnModal{z-index:1250}
-html:root #rnModal.open .modal-bg{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-html:root #rnModal .sheet.rn-sheet{width:min(400px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:26px 22px 22px;text-align:center;border:1px solid rgba(217,130,166,.5);background:linear-gradient(160deg,rgba(255,250,253,.90),rgba(250,226,236,.80));box-shadow:0 24px 60px rgba(62,16,36,.28),inset 0 1px 0 rgba(255,255,255,.85)}
-html[data-theme="dark"]:root #rnModal .sheet.rn-sheet{background:linear-gradient(160deg,rgba(48,28,40,.94),rgba(34,19,27,.92));border-color:rgba(255,190,215,.30);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,236,.14)}
-.rn-sheet .rn-ic{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:rgba(242,197,215,.55);border:1px solid rgba(217,130,166,.5);color:var(--btn,#651c37)}
-html[data-theme="dark"] .rn-sheet .rn-ic{background:rgba(255,255,255,.1);color:#f6b4cc;border-color:rgba(255,190,215,.3)}
-.rn-sheet h3{margin:0;font-family:'Playfair Display',serif;font-size:22px;color:var(--maroon)}
-.rn-sheet .rn-desc{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--text)}
-.rn-list{display:flex;flex-direction:column;gap:8px;margin:16px 0 0;text-align:left}
-.rn-admin{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;border:1px solid var(--g-line);background:var(--g-card,rgba(255,255,255,.6))}
-.rn-admin>div:last-child{min-width:0}
-.rn-av{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--btn,#651c37);color:#fff;font-weight:700;font-size:14px}
-.rn-admin b{display:block;font-size:12.5px;letter-spacing:.05em;color:var(--maroon)}
-.rn-admin span{display:block;margin-top:1px;font-size:13px;color:var(--text);overflow-wrap:anywhere}
-.rn-sheet .rn-note{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
-.rn-ok{width:100%;min-height:50px;margin-top:18px;border:0;border-radius:30px;background:var(--btn,#651c37);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 20px rgba(101,28,55,.28);transition:transform .15s,filter .2s}
-.rn-ok:hover{filter:brightness(1.08)}.rn-ok:active{transform:scale(.985)}
-@media(max-width:380px){html:root #rnModal .sheet.rn-sheet{padding:22px 16px 18px}.rn-sheet h3{font-size:20px}.rn-sheet .rn-desc{font-size:13.5px}}
-</style>
 </head>
 
 <body>
@@ -2121,22 +2048,15 @@ html[data-theme="dark"] .rn-sheet .rn-ic{background:rgba(255,255,255,.1);color:#
 
 
 
-<!-- KONFIGURASI ADMIN (SATU-SATUNYA TEMPAT NOMOR WHATSAPP) -->
+<!-- KONFIGURASI ADMIN (SATU ADMIN - SATU-SATUNYA TEMPAT NOMOR WHATSAPP) -->
 <script>
 /*
-  Ubah admin / nomor / produk HANYA di sini.
+  Satu admin untuk seluruh produk dan pesanan.
+  Ubah nama / nomor admin HANYA di sini.
   - whatsapp : format internasional tanpa +, contoh 6281234567890
-  - produk   : nama produk persis seperti di tombol order('NamaProduk', ...)
-  - aktif    : false = admin dilewati, produknya dialihkan ke admin cadangan
-  - Urutan di bawah = urutan kartu admin di halaman checkout.
-  - DEFAULT_ID = admin untuk tombol "Chat Admin" umum & admin cadangan bila admin lain nonaktif.
 */
-window.DigiPlusAdmins = (function () {
-  var DEFAULT_ID = "anggita";
-  var ADMINS = [
-    { id: "elfhan",  nama: "Elfhan",  whatsapp: "6285710105389", produk: ["Netflix", "Spotify", "Viu"], aktif: true },
-    { id: "anggita", nama: "Anggita", whatsapp: "6285695256474", produk: ["Canva", "CapCut", "YouTube"], aktif: true }
-  ];
+window.DigiPlusAdmin = (function () {
+  var ADMIN = { nama: "Anggita", whatsapp: "6285695256474" };
 
   function norm(v) {
     var d = String(v || "").replace(/[^\d]/g, "");
@@ -2144,41 +2064,23 @@ window.DigiPlusAdmins = (function () {
     else if (d.indexOf("8") === 0) d = "62" + d;
     return d;
   }
-  function valid(a) { return !!a && a.aktif !== false && /^628\d{8,11}$/.test(norm(a.whatsapp)); }
-  function usable() { return ADMINS.filter(valid); }
-  function defaultAdmin() {
-    var u = usable();
-    for (var i = 0; i < u.length; i++) if (u[i].id === DEFAULT_ID) return u[i];
-    return u[0] || null;
-  }
-  function forProduct(name) {
-    var k = String(name || "").trim().toLowerCase();
-    for (var i = 0; i < ADMINS.length; i++) {
-      var a = ADMINS[i];
-      if (a.produk.some(function (p) { return p.toLowerCase() === k; })) {
-        if (valid(a)) return { admin: a, fallback: false };
-        var d = defaultAdmin();
-        if (d && window.console) console.warn("[DigiPlus] Admin " + a.nama + " belum aktif/nomor belum valid, produk " + name + " dialihkan ke " + d.nama);
-        return { admin: d, fallback: true };
-      }
-    }
-    return { admin: defaultAdmin(), fallback: true }; // produk baru yang belum didaftarkan
-  }
-  function link(a, text) {
-    return "https://wa.me/" + norm(a.whatsapp) + (text ? "?text=" + encodeURIComponent(text) : "");
-  }
+  function valid() { return /^628\d{8,11}$/.test(norm(ADMIN.whatsapp)); }
   return {
-    admins: ADMINS, norm: norm, isValid: valid, defaultAdmin: defaultAdmin,
-    forProduct: forProduct, link: link,
-    defaultNumber: function () { var d = defaultAdmin(); return d ? norm(d.whatsapp) : ""; },
-    order: function () { return ADMINS.map(function (a) { return a.id; }); }
+    nama: ADMIN.nama,
+    number: function () { return valid() ? norm(ADMIN.whatsapp) : ""; },
+    isValid: valid,
+    link: function (text) {
+      return "https://wa.me/" + norm(ADMIN.whatsapp) + (text ? "?text=" + encodeURIComponent(text) : "");
+    }
   };
 })();
 document.addEventListener("DOMContentLoaded", function () {
-  // semua tautan "Chat Admin" umum mengikuti admin default dari konfigurasi
-  var d = window.DigiPlusAdmins.defaultAdmin();
-  if (!d) return;
-  document.querySelectorAll("a[data-wa-admin='default']").forEach(function (a) { a.href = window.DigiPlusAdmins.link(d); });
+  // semua tautan "Chat Admin" umum mengarah ke admin utama
+  if (window.DigiPlusAdmin.isValid()) {
+    document.querySelectorAll("a[data-wa-admin]").forEach(function (a) { a.href = window.DigiPlusAdmin.link(); });
+  }
+  // bersihkan sisa data sementara sistem multi-admin di browser pengunjung (riwayat pesanan tidak disentuh)
+  try { localStorage.removeItem("digiplus_dispatch_v1"); sessionStorage.removeItem("digiplus_rn_ack_v1"); } catch (e) {}
 });
 </script>
 
@@ -2192,7 +2094,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <script>
   document.getElementById("digiplus-wa-float").addEventListener("click", function () {
     const host = String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,119,104,97,116,115,97,112,112,46,99,111,109,47,115,101,110,100,63,112,104,111,110,101,61);
-    const nomor = window.DigiPlusAdmins.defaultNumber();
+    const nomor = window.DigiPlusAdmin.number();
     const pesan =
       "Halo Kak Anggita, saya lihat katalog di website DigiPlus dan mau tanya dulu soal layanan dan ketentuannya ya. Terima kasih! 😊";
 
@@ -2203,7 +2105,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <script>
   (function () {
     const host = String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,119,104,97,116,115,97,112,112,46,99,111,109,47,115,101,110,100,63,112,104,111,110,101,61);
-    const nomor = window.DigiPlusAdmins.defaultNumber();
+    const nomor = window.DigiPlusAdmin.number();
     const pesan =
       "Halo Kak Anggita, saya lihat katalog di website DigiPlus dan mau tanya dulu soal layanan dan ketentuannya ya. Terima kasih! 😊";
 
@@ -2277,8 +2179,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal" id="qvModal" aria-hidden="true"><div class="modal-bg" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="qvTitle"><button class="modal-x" type="button" data-close aria-label="Tutup">&times;</button><div id="qvBody"></div></div></div>
-<div class="modal center" id="rnModal" aria-hidden="true"><div class="modal-bg"></div><div class="sheet rn-sheet" role="alertdialog" aria-modal="true" aria-labelledby="rnTitle" aria-describedby="rnDesc"><div class="rn-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg></div><h3 id="rnTitle">Informasi Pesanan</h3><p class="rn-desc" id="rnDesc"></p><div class="rn-list" id="rnList"></div><p class="rn-note">Pesanan akan dikirim secara terpisah melalui WhatsApp masing-masing admin menggunakan nomor pesanan yang sama.</p><button type="button" class="rn-ok" id="rnOk">Saya Mengerti</button></div></div>
-<div class="modal" id="coModal" aria-hidden="true"><div class="modal-bg" data-co-close></div><div class="sheet co-sheet" role="dialog" aria-modal="true" aria-labelledby="coTitle"><div class="co-head"><div><h3 id="coTitle">Checkout</h3><p id="coOrderId"></p></div><button class="co-x" type="button" data-co-close aria-label="Tutup checkout">&times;</button></div><div class="co-body" id="coBody"></div></div></div>
 <div class="modal center" id="dlgModal" aria-hidden="true"><div class="modal-bg"></div><div class="sheet dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle"><h3 id="dlgTitle"></h3><p id="dlgText"></p><div id="dlgBody"></div><div class="dlg-actions"><button class="btn-ghost" id="dlgCancel" type="button">Batal</button><button class="btn-solid" id="dlgOk" type="button">Ya</button></div></div></div>
 
 <button class="back-top" id="backTop" aria-label="Kembali ke atas">↑</button>
@@ -2384,7 +2284,6 @@ function renderCart(bump) {
     badge.classList.add("bump");
   }
 
-  maybeShowAdminNotice();
   const totalEl = document.getElementById("cartTotal");
   totalEl.textContent = formatRupiah(cartTotal());
   if (bump || tickKey) { totalEl.classList.remove("tick"); void totalEl.offsetWidth; totalEl.classList.add("tick"); }
@@ -2451,7 +2350,6 @@ function openCart() {
   document.getElementById("cartOverlay").classList.add("open");
   document.getElementById("cartDrawer").setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
-  setTimeout(maybeShowAdminNotice, 380);
 }
 
 function closeCart() {
@@ -2477,7 +2375,58 @@ function setErr(id, msg) {
   const e = document.getElementById(id + "Err");
   if (e) e.textContent = msg || "";
 }
-async function checkout() {
+let checkoutLock = false;   // anti klik ganda: satu klik = satu pesanan
+
+function buildOrder(nama, bayar, catatan) {
+  const now = new Date();
+  const tanggal = now.toLocaleString("id-ID", {
+    day: "numeric", month: "long", year: "numeric",
+    hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta"
+  }).replace(" pukul", ",").replace(".", ":") + " WIB";
+  const kode = "DP-" +
+    String(now.getFullYear()).slice(2) +
+    String(now.getMonth() + 1).padStart(2, "0") +
+    String(now.getDate()).padStart(2, "0") + "-" +
+    String(Math.floor(1000 + Math.random() * 9000));
+  return {
+    kode, tanggal, nama, bayar, catatan,
+    items: cart.map(i => ({ produk: i.produk, paket: i.paket, durasi: i.durasi, harga: i.harga, qty: i.qty })),
+    total: cartTotal()
+  };
+}
+
+// Satu pesan WhatsApp berisi SEMUA produk di keranjang.
+function buildMessage(order) {
+  let daftar = "";
+  order.items.forEach((i, k) => {
+    daftar += (k + 1) + ". *" + i.produk + "* - " + i.paket + "\n" +
+              "   Durasi: " + i.durasi + "\n" +
+              "   " + i.qty + " x " + formatRupiah(i.harga) + " = " + formatRupiah(i.harga * i.qty) + "\n\n";
+  });
+  return `Halo Kak ${window.DigiPlusAdmin.nama}, saya ingin melakukan pemesanan di DigiPlus.
+
+*PESANAN BARU*
+No. Pesanan: ${order.kode}
+Tanggal: ${order.tanggal}
+
+*DATA PEMBELI*
+Nama: ${order.nama}
+Metode Pembayaran: ${order.bayar}
+
+*RINCIAN PESANAN*
+${daftar}*TOTAL PEMBAYARAN: ${formatRupiah(order.total)}*${order.catatan ? "\n\n*CATATAN*\n" + order.catatan : ""}
+
+Mohon konfirmasi ketersediaan produk dan informasi pembayarannya. Terima kasih.
+
+_DigiPlus - Layanan Langganan Digital_`;
+}
+
+function openWa(link) {
+  const w = window.open(link, "_blank");
+  if (!w) window.location.href = link;
+}
+
+function checkout() {
   if (!cart.length) { showToast("Keranjang masih kosong", "error", "Pilih paket dulu ya"); return; }
   if (!tokoBuka()) { showToast("Toko sedang tutup", "error", "Buka pukul 09.00 – 22.00 WIB"); return; }
   const nama = document.getElementById("buyerName").value.trim();
@@ -2492,367 +2441,20 @@ async function checkout() {
     document.getElementById(namaOk ? "payMethod" : "buyerName").focus();
     return;
   }
-  const groups = groupCart();
-  if (!groups.length || groups.some(g => !g.admin)) {
+  if (!window.DigiPlusAdmin.isValid()) {
     showToast("Admin belum tersedia", "error", "Nomor WhatsApp admin belum dikonfigurasi");
     return;
   }
+  if (checkoutLock) return;                       // tahan klik ganda
+  checkoutLock = true;
+  setTimeout(() => { checkoutLock = false; }, 3000);
   try { localStorage.setItem("digiplus_buyer_v1", JSON.stringify({ n: nama })); } catch (e) {}
-  openCheckoutSheet(nama, bayar, catatan);
-}
-/* ---------- MULTI-ADMIN ROUTING ---------- */
 
-const DISPATCH_KEY = "digiplus_dispatch_v1";   // pengiriman bertahap yang belum selesai
-const ORDERS_KEY = "digiplus_orders_v1";       // riwayat pesanan LOKAL di perangkat ini (bukan database)
-
-// Kelompokkan isi keranjang per admin (urutan mengikuti konfigurasi admin).
-function groupCart() {
-  const map = {};
-  cart.forEach(i => {
-    const r = window.DigiPlusAdmins.forProduct(i.produk);
-    const id = r.admin ? r.admin.id : "_none";
-    if (!map[id]) map[id] = { admin: r.admin, items: [], subtotal: 0, count: 0 };
-    map[id].items.push(i);
-    map[id].subtotal += i.harga * i.qty;
-    map[id].count += i.qty;
-  });
-  const order = window.DigiPlusAdmins.order();
-  return Object.keys(map)
-    .sort((x, y) => (order.indexOf(x) < 0 ? 99 : order.indexOf(x)) - (order.indexOf(y) < 0 ? 99 : order.indexOf(y)))
-    .map(k => map[k]);
-}
-
-/* ---------- MODAL INFORMASI PESANAN (lebih dari satu admin) ---------- */
-const RN_KEY = "digiplus_rn_ack_v1";
-let rnAck = null;          // komposisi admin yang sudah dikonfirmasi pelanggan ("elfhan|anggita")
-try { rnAck = sessionStorage.getItem(RN_KEY) || null; } catch (e) {}
-
-function adminComposition() {
-  const g = cart.length ? groupCart().filter(x => x.admin) : [];
-  return { g, key: g.length > 1 ? g.map(x => x.admin.id).join("|") : "" };
-}
-
-// Dipanggil setiap keranjang dirender / dibuka. Muncul hanya jika keranjang berisi >1 admin
-// DAN komposisi admin itu belum pernah dikonfirmasi. Ubah jumlah barang tidak mengubah komposisi.
-function maybeShowAdminNotice() {
-  const { g, key } = adminComposition();
-  if (!key) {                                   // tinggal satu admin / kosong: reset agar bisa muncul lagi nanti
-    rnAck = null;
-    try { sessionStorage.removeItem(RN_KEY); } catch (e) {}
-    return;
-  }
-  if (rnAck === key) return;
-  if (!document.getElementById("cartDrawer").classList.contains("open")) return;   // tampil di atas halaman keranjang
-  const m = document.getElementById("rnModal");
-  if (!m || m.classList.contains("open")) return;
-  const jml = ["", "", "dua", "tiga", "empat", "lima"][g.length] || String(g.length);
-  document.getElementById("rnDesc").textContent = "Pesanan Anda melibatkan " + jml + " admin berbeda. Setiap produk akan dilayani oleh admin yang bertanggung jawab.";
-  const list = document.getElementById("rnList");
-  list.textContent = "";
-  g.forEach(x => {
-    const row = el("div", "rn-admin");
-    row.appendChild(el("div", "rn-av", x.admin.nama.charAt(0).toUpperCase()));
-    const t = el("div");
-    t.appendChild(el("b", "", "ADMIN " + x.admin.nama.toUpperCase()));
-    t.appendChild(el("span", "", x.admin.produk.join(", ") + "."));
-    row.appendChild(t);
-    list.appendChild(row);
-  });
-  m.dataset.key = key;
-  m._prev = document.body.style.overflow;
-  document.body.style.overflow = "hidden";
-  m.classList.add("open");
-  m.setAttribute("aria-hidden", "false");
-  setTimeout(() => { const b = document.getElementById("rnOk"); if (b) b.focus({ preventScroll: true }); }, 60);
-}
-
-function closeAdminNotice() {
-  const m = document.getElementById("rnModal");
-  if (!m || !m.classList.contains("open")) return;
-  rnAck = m.dataset.key || null;
-  try { if (rnAck) sessionStorage.setItem(RN_KEY, rnAck); } catch (e) {}
-  m.classList.remove("open");
-  m.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = m._prev || "";
-}
-
-function buildOrder(nama, bayar, catatan) {
-  const now = new Date();
-  const tanggal = now.toLocaleString("id-ID", {
-    day: "numeric", month: "long", year: "numeric",
-    hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta"
-  }).replace(" pukul", ",").replace(".", ":") + " WIB";
-  const kode = "DP-" +
-    String(now.getFullYear()).slice(2) +
-    String(now.getMonth() + 1).padStart(2, "0") +
-    String(now.getDate()).padStart(2, "0") + "-" +
-    String(Math.floor(1000 + Math.random() * 9000));
-  const parts = groupCart().map(g => ({
-    adminId: g.admin.id,
-    adminNama: g.admin.nama,
-    items: g.items.map(i => ({ produk: i.produk, paket: i.paket, durasi: i.durasi, harga: i.harga, qty: i.qty })),
-    subtotal: g.subtotal
-  }));
-  return { kode, tanggal, nama, bayar, catatan, total: cartTotal(), parts, dibuat: Date.now() };
-}
-
-function buildMessage(order, idx) {
-  const part = order.parts[idx];
-  const n = order.parts.length;
-  let daftar = "";
-  part.items.forEach((i, k) => {
-    daftar += (k + 1) + ". *" + i.produk + "* - " + i.paket + "\n" +
-              "   Durasi: " + i.durasi + "\n" +
-              "   " + i.qty + " x " + formatRupiah(i.harga) + " = " + formatRupiah(i.harga * i.qty) + "\n\n";
-  });
-  return `Halo Kak ${part.adminNama}, saya ingin melakukan pemesanan di DigiPlus.
-
-*PESANAN BARU*
-No. Pesanan: ${order.kode}${n > 1 ? " (bagian " + (idx + 1) + " dari " + n + ")" : ""}
-Tanggal: ${order.tanggal}
-
-*DATA PEMBELI*
-Nama: ${order.nama}
-Metode Pembayaran: ${order.bayar}
-
-*RINCIAN PESANAN*
-${daftar}*${n > 1 ? "TOTAL PESANAN INI" : "TOTAL PEMBAYARAN"}: ${formatRupiah(part.subtotal)}*${order.catatan ? "\n\n*CATATAN*\n" + order.catatan : ""}${n > 1 ? "\n\n_Pesanan ini satu transaksi dengan admin lain (produk berbeda), jadi hanya produk di atas yang perlu kakak proses._" : ""}
-
-Mohon konfirmasi ketersediaan produk dan informasi pembayarannya. Terima kasih.
-
-_DigiPlus - Layanan Langganan Digital_`;
-}
-
-function partLink(order, idx) {
-  const a = window.DigiPlusAdmins.admins.find(x => x.id === order.parts[idx].adminId);
-  if (!a || !window.DigiPlusAdmins.isValid(a)) return null;
-  return window.DigiPlusAdmins.link(a, buildMessage(order, idx));
-}
-
-function readDispatch() {
-  try {
-    const d = JSON.parse(localStorage.getItem(DISPATCH_KEY) || "null");
-    if (!d || !d.order || !Array.isArray(d.order.parts) || !d.sig) return null;
-    if (Date.now() - (d.order.dibuat || 0) > 6 * 3600 * 1000) { clearDispatch(); return null; }
-    if (!d.opened || typeof d.opened !== "object") d.opened = {};
-    return d;
-  } catch (e) { return null; }
-}
-function saveDispatch() { try { if (co) localStorage.setItem(DISPATCH_KEY, JSON.stringify(co)); } catch (e) {} }
-function clearDispatch() { try { localStorage.removeItem(DISPATCH_KEY); } catch (e) {} }
-
-// Riwayat lokal saja (localStorage perangkat pembeli) - BUKAN pencatatan permanen.
-function logOrderLocal(order) {
-  try {
-    const list = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
-    list.unshift({ kode: order.kode, tanggal: order.tanggal, total: order.total, admin: order.parts.map(p => p.adminId) });
-    localStorage.setItem(ORDERS_KEY, JSON.stringify(list.slice(0, 30)));
-  } catch (e) {}
-  // titik sambung untuk dashboard/database di masa depan
-  try { window.dispatchEvent(new CustomEvent("digiplus:order", { detail: order })); } catch (e) {}
-}
-
-function openWa(link) {
-  const w = window.open(link, "_blank");
-  if (!w) window.location.href = link;
-}
-
-/* ---------- SMART MULTI-ADMIN CHECKOUT ---------- */
-
-let co = null;          // { sig, order, opened: { adminId: waktu } } -> satu pesanan aktif
-const coLock = {};      // kunci anti klik ganda per admin
-
-function cartSig(nama, bayar, catatan) {
-  return JSON.stringify([cart.map(i => [i.produk, i.paket, i.durasi, i.qty, i.harga]), nama, bayar, catatan]);
-}
-
-function coModal() { return document.getElementById("coModal"); }
-function openCo() {
-  const m = coModal();
-  if (m.classList.contains("open")) return;
-  document.body.style.overflow = "hidden";
-  m.classList.add("open");
-  m.setAttribute("aria-hidden", "false");
-}
-function closeCo() {
-  const m = coModal();
-  if (!m.classList.contains("open")) return;
-  m.classList.remove("open");
-  m.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
-// Pesanan dengan isi keranjang + data pembeli yang sama memakai Order ID & status yang sama,
-// jadi menutup lalu membuka checkout lagi tidak membuat pesanan ganda.
-function openCheckoutSheet(nama, bayar, catatan) {
-  const sig = cartSig(nama, bayar, catatan);
-  const saved = readDispatch();
-  if (saved && saved.sig === sig) {
-    co = saved;
-  } else {
-    const order = buildOrder(nama, bayar, catatan);
-    if (!order.parts.length) { showToast("Admin belum tersedia", "error", "Nomor WhatsApp admin belum dikonfigurasi"); return; }
-    co = { sig, order, opened: {} };
-    saveDispatch();
-    logOrderLocal(order);
-  }
-  renderCheckout();
-  closeCart();
-  openCo();
-  const body = document.getElementById("coBody");
-  if (body) body.scrollTop = 0;
-}
-
-function renderCheckout() {
-  const order = co.order;
-  const multi = order.parts.length > 1;
-  document.getElementById("coOrderId").textContent = "No. Pesanan: " + order.kode;
-  const body = document.getElementById("coBody");
-  body.textContent = "";
-  let delay = 0;
-  const card = (cls) => { const c = el("div", "co-card" + (cls ? " " + cls : "")); c.style.animationDelay = (delay += 60) + "ms"; return c; };
-
-  // A. Ringkasan belanja
-  body.appendChild(el("div", "co-sec-t", "Ringkasan belanja"));
-  const sum = card();
-  order.parts.forEach(p => p.items.forEach(i => {
-    const row = el("div", "co-line");
-    const l = el("div", "", i.produk + " - " + i.paket);
-    l.appendChild(el("small", "", i.durasi + " · " + i.qty + " x " + formatRupiah(i.harga)));
-    row.append(l, el("b", "", formatRupiah(i.harga * i.qty)));
-    sum.appendChild(row);
-  }));
-  sum.appendChild(el("div", "co-meta", "Atas nama " + order.nama + " · Bayar via " + order.bayar + (order.catatan ? " · Catatan: " + order.catatan : "")));
-  body.appendChild(sum);
-
-  // B. Pembagian admin otomatis
-  body.appendChild(el("div", "co-sec-t", multi ? "Pembagian admin otomatis" : "Admin yang melayani pesananmu"));
-  const waIcon = document.querySelector("#checkoutBtn svg");
-  order.parts.forEach((p, idx) => {
-    const admin = window.DigiPlusAdmins.admins.find(a => a.id === p.adminId);
-    const c = card();
-    c.dataset.admin = p.adminId;
-    const head = el("div", "co-ah");
-    head.appendChild(el("div", "co-av", p.adminNama.charAt(0).toUpperCase()));
-    const t = el("div");
-    t.appendChild(el("h4", "", "ADMIN " + p.adminNama.toUpperCase()));
-    t.appendChild(el("span", "", "Nomor WhatsApp: " + (admin ? window.DigiPlusAdmins.norm(admin.whatsapp) : "-")));
-    head.appendChild(t);
-    c.appendChild(head);
-    const chips = el("div", "co-chips");
-    p.items.forEach(i => chips.appendChild(el("span", "co-chip", i.produk + (i.qty > 1 ? " x" + i.qty : ""))));
-    c.appendChild(chips);
-    const sub = el("div", "co-sub");
-    sub.append(el("span", "", "Subtotal " + p.adminNama), el("strong", "", formatRupiah(p.subtotal)));
-    c.appendChild(sub);
-    c.appendChild(el("div", "co-st"));
-    const btn = el("button", "co-wa");
-    btn.type = "button";
-    if (waIcon) btn.appendChild(waIcon.cloneNode(true));
-    btn.appendChild(el("span"));
-    btn.addEventListener("click", () => coContact(idx));
-    c.appendChild(btn);
-    c.appendChild(el("p", "co-hint"));
-    body.appendChild(c);
-    paintAdmin(c, p);
-  });
-
-  // C. Total keseluruhan
-  const tot = card();
-  const tr = el("div", "co-total");
-  tr.append(el("span", "", "Total seluruh pesanan (" + order.parts.reduce((n, p) => n + p.items.reduce((m, i) => m + i.qty, 0), 0) + " item)"), el("strong", "", formatRupiah(order.total)));
-  tot.appendChild(tr);
-  body.appendChild(tot);
-
-  // Petunjuk
-  const tip = el("div", "co-tip", "Pesanan Anda akan dilayani oleh admin sesuai produk yang dipilih. Jika membeli produk dari dua admin berbeda, silakan hubungi masing-masing admin melalui tombol WhatsApp yang tersedia.");
-  tip.appendChild(el("small", "", "Status \"WhatsApp telah dibuka\" hanya menandai bahwa WhatsApp sudah dibuka dari website ini. Pesanan baru diproses setelah kamu mengirim pesannya dan admin membalas."));
-  body.appendChild(tip);
-
-  const act = el("div", "co-act");
-  const fin = el("button", "co-sec-btn", "Selesai, kosongkan keranjang");
-  fin.type = "button"; fin.id = "coFinish";
-  fin.addEventListener("click", coFinish);
-  const back = el("button", "co-sec-btn", "Kembali ke keranjang");
-  back.type = "button";
-  back.addEventListener("click", () => { closeCo(); openCart(); });
-  act.append(fin, back);
-  body.appendChild(act);
-  paintFinish();
-}
-
-// Tampilan status + tombol sebuah admin (dipanggil saat render & setelah WhatsApp dibuka).
-function paintAdmin(c, p) {
-  const opened = !!co.opened[p.adminId];
-  const st = c.querySelector(".co-st");
-  st.classList.toggle("on", opened);
-  st.textContent = opened ? "WhatsApp telah dibuka" : "Belum menghubungi admin";
-  const btn = c.querySelector(".co-wa");
-  btn.classList.toggle("again", opened);
-  btn.disabled = !!coLock[p.adminId];
-  btn.querySelector("span").textContent = coLock[p.adminId]
-    ? "Membuka WhatsApp..."
-    : (opened ? "BUKA LAGI WHATSAPP " : "HUBUNGI ADMIN ") + p.adminNama.toUpperCase();
-  const hint = c.querySelector(".co-hint");
-  hint.textContent = opened ? "Pesan sudah dibuka di WhatsApp. Buka lagi hanya kalau tadi belum sempat mengirim, No. Pesanan tetap sama." : "Pesan otomatis hanya berisi produk milik admin ini.";
-}
-function paintFinish() {
-  const f = document.getElementById("coFinish");
-  if (f) f.disabled = !co.order.parts.some(p => co.opened[p.adminId]);
-}
-function paintAll() {
-  document.querySelectorAll("#coBody .co-card[data-admin]").forEach(c => {
-    const p = co.order.parts.find(x => x.adminId === c.dataset.admin);
-    if (p) paintAdmin(c, p);
-  });
-  paintFinish();
-}
-
-async function coContact(idx) {
-  if (!co) return;
-  const p = co.order.parts[idx];
-  if (coLock[p.adminId]) return;                       // tahan klik ganda
-  if (co.opened[p.adminId]) {                          // sudah pernah dibuka: minta konfirmasi dulu
-    const ok = await confirmDialog({
-      title: "Buka lagi WhatsApp " + p.adminNama + "?",
-      text: "Pesan untuk " + p.adminNama + " sudah pernah dibuka. Buka lagi hanya kalau tadi belum sempat mengirim. No. Pesanan tetap sama.",
-      ok: "Buka lagi",
-      cancel: "Batal"
-    });
-    if (!ok || !co || coLock[p.adminId]) return;
-  }
-  const link = partLink(co.order, idx);
-  if (!link) { showToast("Nomor admin tidak valid", "error", "Hubungi admin DigiPlus"); return; }
-  coLock[p.adminId] = true;
-  co.opened[p.adminId] = Date.now();
-  saveDispatch();
-  paintAll();
+  const order = buildOrder(nama, bayar, catatan);
+  const link = window.DigiPlusAdmin.link(buildMessage(order));
+  // tandai "menunggu konfirmasi terkirim": saat pembeli kembali ke website, muncul pertanyaan pengosongan keranjang
+  try { localStorage.setItem("digiplus_pending_v1", String(Date.now())); } catch (e) {}
   openWa(link);
-  showToast("WhatsApp " + p.adminNama + " dibuka", "info", "Kirim pesannya di WhatsApp untuk melanjutkan");
-  setTimeout(() => { coLock[p.adminId] = false; if (co) paintAll(); }, 3000);
-}
-
-async function coFinish() {
-  if (!co) return;
-  const belum = co.order.parts.filter(p => !co.opened[p.adminId]).map(p => p.adminNama);
-  const ok = await confirmDialog({
-    title: "Kosongkan keranjang?",
-    text: belum.length
-      ? "Kamu belum membuka WhatsApp " + belum.join(" & ") + ". Kalau keranjang dikosongkan, produk untuk admin itu ikut hilang dari keranjang."
-      : "Keranjang akan dikosongkan. Pastikan pesanmu sudah kamu kirim ke admin di WhatsApp.",
-    ok: "Kosongkan",
-    cancel: "Batal",
-    danger: belum.length > 0
-  });
-  if (!ok) return;
-  cart = [];
-  saveCart();
-  document.getElementById("buyerNote").value = "";
-  renderCart();
-  clearDispatch();
-  co = null;
-  closeCo();
-  showToast("Keranjang dikosongkan", "success", "Terima kasih sudah memesan!");
 }
 
 /* ---------- TOAST ---------- */
@@ -2971,19 +2573,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(syncServerTime, 300000);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) syncServerTime();
-  });
-
-  document.getElementById("rnOk").addEventListener("click", closeAdminNotice);
-  document.querySelector("#rnModal .modal-bg").addEventListener("click", closeAdminNotice);
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && document.getElementById("rnModal").classList.contains("open")) {
-      e.stopImmediatePropagation();
-      closeAdminNotice();
-    }
-  }, true);
-  document.querySelectorAll("[data-co-close]").forEach(x => x.addEventListener("click", closeCo));
-  document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && !document.getElementById("dlgModal").classList.contains("open")) closeCo();
   });
 
   document.getElementById("cartBtn").addEventListener("click", openCart);
