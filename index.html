@@ -1545,6 +1545,112 @@ html[data-theme="dark"] .dp-mascot::before{background:radial-gradient(circle,rgb
 @keyframes dpBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(1.2deg)}}
 .dp-hand{animation-iteration-count:5}
 @media (max-height:520px){.dp-bot-splash{height:clamp(110px,40vh,170px)}}
+
+/* ==========================================================
+   GLASS PREMIUM (hero, pill, tombol kaca, kartu splash)
+   Semua lapisan statis (gradien + mask) -> tidak menambah beban GPU di HP.
+   Blur asli tetap hanya di desktop, seperti sebelumnya.
+========================================================== */
+:root{
+  --gl-edge:linear-gradient(140deg,rgba(255,255,255,1) 0%,rgba(255,255,255,.30) 20%,rgba(242,197,215,.65) 52%,rgba(255,255,255,.28) 80%,rgba(255,255,255,.95) 100%);
+  --gl-fill:
+    radial-gradient(120% 62% at 10% -8%,rgba(255,255,255,.92),rgba(255,255,255,0) 62%),
+    linear-gradient(112deg,transparent 36%,rgba(255,255,255,.34) 46%,rgba(255,255,255,.07) 53%,transparent 61%),
+    radial-gradient(58% 46% at 94% 6%,rgba(242,197,215,.62),transparent 72%),
+    radial-gradient(70% 52% at 4% 104%,rgba(217,130,166,.24),transparent 72%),
+    linear-gradient(165deg,rgba(255,255,255,.34),rgba(250,226,237,.24));
+  --gl-shadow:0 34px 64px -26px rgba(101,28,55,.38),0 14px 28px -14px rgba(101,28,55,.20),0 2px 4px rgba(101,28,55,.06);
+  --gl-inset:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(101,28,55,.07),inset 0 0 46px rgba(255,255,255,.42);
+  --gl-pill:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,244,248,.62));
+  --gl-pill-edge:rgba(255,255,255,.95);
+  --gl-pill-shadow:0 8px 18px -10px rgba(101,28,55,.34),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(160,80,115,.13);
+}
+html[data-theme="dark"]{
+  --gl-edge:linear-gradient(140deg,rgba(255,225,238,.55) 0%,rgba(255,190,215,.10) 24%,rgba(255,190,215,.06) 60%,rgba(255,205,228,.38) 100%);
+  --gl-fill:
+    radial-gradient(120% 62% at 10% -8%,rgba(255,214,230,.20),rgba(255,214,230,0) 62%),
+    linear-gradient(112deg,transparent 38%,rgba(255,214,230,.10) 47%,transparent 58%),
+    radial-gradient(58% 46% at 94% 6%,rgba(217,130,166,.30),transparent 72%),
+    radial-gradient(70% 52% at 4% 104%,rgba(176,65,106,.30),transparent 72%);
+  --gl-shadow:0 36px 70px -24px rgba(0,0,0,.75),0 14px 28px -14px rgba(0,0,0,.5);
+  --gl-inset:inset 0 1px 0 rgba(255,225,238,.30),inset 0 -1px 0 rgba(0,0,0,.30),inset 0 0 46px rgba(255,190,215,.06);
+  --gl-pill:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
+  --gl-pill-edge:rgba(255,190,215,.26);
+  --gl-pill-shadow:0 8px 18px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,225,238,.20);
+}
+/* kartu hero */
+html:root .hero{border-color:transparent;box-shadow:var(--gl-shadow),var(--gl-inset)}
+html:root .hero::before{background:var(--gl-fill)}
+html:root .hero::after{inset:-1px;z-index:2;border:0;opacity:1;border-radius:inherit;padding:1.4px;background:var(--gl-edge);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media(max-width:899px),(hover:none){
+  html:root .hero{box-shadow:0 22px 40px -22px rgba(101,28,55,.36),0 8px 18px -10px rgba(101,28,55,.16),var(--gl-inset)}
+  html[data-theme="dark"]:root .hero{box-shadow:0 22px 40px -20px rgba(0,0,0,.7),var(--gl-inset)}
+}
+@media(min-width:900px) and (hover:hover){html:root .hero{--gb-blur:24px;--gb-sat:175%}}
+/* pill status & tombol kaca */
+html:root :is(.open-status,.hero-actions .ghost){background:var(--gl-pill);border:1px solid var(--gl-pill-edge);box-shadow:var(--gl-pill-shadow)}
+html:root .hero-actions .ghost:hover{background:linear-gradient(180deg,#fff,rgba(255,240,245,.85))}
+html[data-theme="dark"]:root .hero-actions .ghost:hover{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.09))}
+/* kartu splash */
+.dp-splash{background:
+    radial-gradient(260px 260px at 82% 26%,rgba(242,197,215,.55),transparent 70%),
+    radial-gradient(300px 300px at 14% 78%,rgba(217,130,166,.22),transparent 70%),
+    radial-gradient(circle at 12% 10%,#fce6ef 0,transparent 36%),
+    radial-gradient(circle at 90% 88%,#f9e8ef 0,transparent 38%),#fff}
+html[data-theme="dark"] .dp-splash{background:
+    radial-gradient(260px 260px at 82% 26%,rgba(176,65,106,.40),transparent 70%),
+    radial-gradient(circle at 12% 10%,#3a2030 0,transparent 36%),
+    radial-gradient(circle at 90% 88%,#2c1a25 0,transparent 38%),#1a0f15}
+.dp-splash-card{background:var(--gl-fill),rgba(255,255,255,.46);border-color:transparent;box-shadow:var(--gl-shadow),var(--gl-inset)}
+html[data-theme="dark"] .dp-splash-card{background:var(--gl-fill),rgba(44,26,37,.55);box-shadow:var(--gl-shadow),var(--gl-inset)}
+.dp-splash-card::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.4px;background:var(--gl-edge);pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.dp-bubble{box-shadow:0 12px 26px -12px rgba(101,28,55,.32),inset 0 1px 0 #fff}
+.dp-skip{background:var(--gl-pill);border-color:var(--gl-pill-edge);box-shadow:var(--gl-pill-shadow)}
+@media(prefers-reduced-transparency:reduce){html:root .hero::before{opacity:.5}}
+
+/* ==========================================================
+   GLASS PREMIUM — bagian lain (navbar, kartu, panel, kolom isian, tombol bulat)
+   Hanya gradien/bayangan statis: tidak ada blur baru, jadi scroll tetap ringan.
+========================================================== */
+:root{
+  --gl-spec:radial-gradient(130% 55% at 6% -8%,rgba(255,255,255,.82),rgba(255,255,255,0) 62%),radial-gradient(60% 42% at 98% 2%,rgba(242,197,215,.40),rgba(242,197,215,0) 72%);
+  --gl-line-soft:rgba(255,255,255,.85);
+  --gl-card-shadow:0 18px 34px -22px rgba(101,28,55,.36),0 6px 14px -8px rgba(101,28,55,.14),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(101,28,55,.06),inset 0 0 26px rgba(255,255,255,.38);
+  --gl-field:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,247,250,.74));
+  --gl-nav-line:linear-gradient(90deg,rgba(217,130,166,0),rgba(217,130,166,.55) 50%,rgba(217,130,166,0));
+}
+html[data-theme="dark"]{
+  --gl-spec:radial-gradient(130% 55% at 6% -8%,rgba(255,214,230,.15),rgba(255,214,230,0) 62%),radial-gradient(60% 42% at 98% 2%,rgba(217,130,166,.20),rgba(217,130,166,0) 72%);
+  --gl-line-soft:rgba(255,190,215,.20);
+  --gl-card-shadow:0 18px 34px -20px rgba(0,0,0,.75),0 6px 14px -8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,225,238,.20),inset 0 -1px 0 rgba(0,0,0,.30),inset 0 0 26px rgba(255,190,215,.04);
+  --gl-field:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));
+  --gl-nav-line:linear-gradient(90deg,rgba(255,190,215,0),rgba(255,190,215,.38) 50%,rgba(255,190,215,0));
+}
+/* navbar: garis bawah gradasi + kilau tipis */
+html:root .navbar{border-bottom:1px solid transparent;border-image:var(--gl-nav-line) 1;box-shadow:0 12px 28px -18px rgba(101,28,55,.35),inset 0 -1px 0 var(--gl-line-soft),inset 0 1px 0 var(--gl-line-soft)}
+html[data-theme="dark"]:root .navbar{box-shadow:0 12px 28px -16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,225,238,.10)}
+/* kartu & kotak kaca */
+html:root .product-card{background:var(--gl-spec),var(--g-sheen),var(--g-card);border-color:var(--gl-line-soft);box-shadow:var(--gl-card-shadow)}
+html:root :is(.benefit,.step,.pay-box,.faq-list details,.terms-list details,.no-result,.cf-box){background:var(--gl-spec),var(--g-card-soft);border-color:var(--gl-line-soft);box-shadow:var(--gl-card-shadow)}
+html:root .contact-section{background:var(--gl-spec),var(--g-contact);border-color:var(--gl-line-soft);box-shadow:var(--gl-card-shadow)}
+html:root .featured-item{background:var(--gl-spec),var(--g-sheen),var(--g-feat-item)}
+html:root .card-top{background:var(--gl-spec),var(--g-top)}
+/* panel keranjang & sheet */
+html:root :is(.cart-drawer,.sheet){background:var(--gl-spec),var(--g-panel);border-color:var(--gl-line-soft)}
+/* tombol bulat, chip, kolom isian */
+html:root :is(.nav-cart,.theme-toggle,.nav-burger,.qv-btn,.cart-close,.modal-x,.qty button,.sum,.btn-ghost,.recent-chip){background:var(--gl-pill);border-color:var(--gl-pill-edge);box-shadow:var(--gl-pill-shadow)}
+html:root :is(.nav-cart,.theme-toggle,.nav-burger,.qv-btn,.cart-close,.modal-x,.qty button,.btn-ghost):hover{background:linear-gradient(180deg,#fff,rgba(255,240,245,.88))}
+html[data-theme="dark"]:root :is(.nav-cart,.theme-toggle,.nav-burger,.qv-btn,.cart-close,.modal-x,.qty button,.btn-ghost):hover{background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.09))}
+html:root .category-nav button:not(.active):not(:hover){background:var(--gl-pill);border-color:var(--gl-pill-edge);box-shadow:var(--gl-pill-shadow)}
+html:root :is(.search-box input,.cart-form input,.cart-form select,.cart-form textarea){background:var(--gl-field);border-color:var(--gl-pill-edge);box-shadow:var(--gl-pill-shadow)}
+html:root :is(.search-box input,.cart-form input,.cart-form select,.cart-form textarea):focus{border-color:var(--accent);box-shadow:var(--gl-pill-shadow),0 0 0 4px rgba(217,130,166,.30)}
+html:root .back-top{background:var(--gl-pill);border-color:var(--gl-pill-edge)}
+html[data-theme="dark"]:root .back-top{background:var(--g-fab-bg)}
+html:root .toast{box-shadow:0 18px 36px -14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.22)}
 </style>
 </head>
 
