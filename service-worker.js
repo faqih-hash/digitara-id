@@ -7,7 +7,12 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.map((k) => caches.delete(k))); // buang semua cache lama
+    // hanya buang cache lama milik DigiPlus (awalan "digiplus-"), cache lain dibiarkan
+    await Promise.all(
+      keys
+        .filter((k) => k.startsWith("digiplus-") && k !== CACHE)
+        .map((k) => caches.delete(k))
+    );
     await self.clients.claim();
   })());
 });
